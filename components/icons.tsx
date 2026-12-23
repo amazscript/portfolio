@@ -151,6 +151,7 @@ export const iconMap = {
   api: Server,
   application: Layers,
   "site & back-office": Globe,
+  "jeu mobile": Smartphone,
   "e-commerce": Cart,
   extension: Puzzle,
   migration: Refresh,

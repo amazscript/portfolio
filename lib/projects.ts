@@ -8,7 +8,7 @@ export type Project = {
   metaDescription?: string;
   featured: boolean;
   order: number;
-  category: "Marketplace" | "API" | "Application" | "Site & back-office" | "E-commerce" | "Extension" | "Migration";
+  category: "Marketplace" | "API" | "Application" | "Site & back-office" | "Jeu mobile" | "E-commerce" | "Extension" | "Migration";
   stack: string[];
   result: string;
   /** Lien de l'image (URL externe ou /fichier dans public/) — optionnel, sinon visuel généré. */
@@ -131,6 +131,42 @@ export const projects: Project[] = [
       "Le livrable n'est pas le site, c'est l'autonomie de la personne qui le tient. La moitié des décisions techniques se sont jouées sur une phrase d'aide, un libellé de bouton ou un message expliquant pourquoi une modification n'est pas encore visible. Sur ce type de projet, la qualité se mesure à ce que le système continue de faire quand plus personne ne le regarde.",
   },
   {
+    slug: "dominos-antillais",
+    shortTitle: "Dominos Antillais",
+    metaDescription:
+      "Cas d'étude : jeu mobile de dominos antillais en 3D avec Unity et un serveur temps réel .NET : parties en ligne, micro, abonnement Apple et site vitrine.",
+    title: "Dominos Antillais",
+    tagline:
+      "Jeu mobile 3D multijoueur : parties en temps réel entre amis, micro à table et abonnement intégré.",
+    featured: true,
+    order: 2,
+    category: "Jeu mobile",
+    stack: ["Unity 6", "C#", ".NET 10", "WebSocket", "PostgreSQL", "Vivox", "Blender", "Docker"],
+    result:
+      "Un jeu 3D jouable seul contre l'ordinateur ou en ligne entre amis, avec son serveur et son site déjà en production. L'application iPhone est en phase d'essai avant sa sortie sur l'App Store ; Android suivra.",
+    image: "/projets/dominos-antillais.webp",
+    demoUrl: "https://dominosantillais.fr",
+    problem:
+      "Aux Antilles, le domino se joue à trois ou à quatre, chacun pour soi, avec ses propres règles : boudé, jeu bloqué, cochon. Les applications de dominos généralistes misent surtout sur d'autres variantes. L'enjeu : retrouver l'ambiance d'une vraie table sur téléphone, avec une partie en ligne qui continue même si un joueur perd sa connexion.",
+    solution: [
+      "Jeu 3D sous Unity : quatre personnages antillais animés, dominos brassés et posés à la main, voix, émojis créoles et adversaires joués par l'ordinateur.",
+      "Multijoueur en temps réel : serveur C# / .NET 10 en WebSocket, amis et invitations par pseudo, revanche, classement et discussion au micro avec Vivox.",
+      "Connexions mobiles instables prises en charge : l'ordinateur remplace le joueur absent, qui retrouve sa place à son retour.",
+      "Modèle économique adapté au jeu entre amis : seul celui qui lance la partie s'abonne, ses invités jouent gratuitement. Abonnement Apple vérifié côté serveur et publicités récompensées contre l'ordinateur.",
+      "Confiance et confidentialité : filtre de pseudos, blocage et signalement, protection du compte avec Apple, suppression du compte depuis le jeu.",
+      "Ops & site : déploiement Docker Compose sur VPS derrière Caddy, sauvegardes quotidiennes, site vitrine animé et optimisé pour le référencement, sans cookie ni traceur.",
+    ],
+    decisions:
+      "Serveur seul juge de la partie : il distribue les dominos et valide chaque coup, pour empêcher la triche ; règles écrites une seule fois en C# et partagées entre le jeu et le serveur, pour qu'ils ne se contredisent jamais ; environnements d'essai et de production entièrement séparés ; déploiement en une commande qui lance les essais, sauvegarde les comptes, contrôle le résultat et remet l'ancienne version en cas d'échec.",
+    metrics: [
+      { label: "Lignes de C#", value: "16 000+" },
+      { label: "Personnages 3D animés", value: "4" },
+      { label: "Joueurs par table", value: "3 à 4" },
+    ],
+    learned:
+      "Dans un jeu en ligne, le plus difficile n'est pas la partie qui se passe bien, mais tout ce qui l'interrompt : réseau coupé, application fermée, joueur qui part. Prévoir ces cas dès la conception et les rejouer avec des joueurs simulés permet de faire évoluer le jeu sans casser les parties.",
+  },
+  {
     slug: "systeme-reservation",
     shortTitle: "Réservation",
     metaDescription:
@@ -238,4 +274,4 @@ export const getAllSorted = () => [...projects].sort((a, b) => a.order - b.order
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
 
-export const categories = ["Tous", "Marketplace", "API", "Application", "Site & back-office", "E-commerce", "Extension", "Migration"] as const;
+export const categories = ["Tous", "Marketplace", "API", "Application", "Site & back-office", "Jeu mobile", "E-commerce", "Extension", "Migration"] as const;
